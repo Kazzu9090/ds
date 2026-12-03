@@ -1,0 +1,12 @@
+{
+  "name": "dsmagic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs": "node scripts/build-docs.mjs",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "typecheck": "npm --prefix app run typecheck",
+    "setup": "npm --prefix app install"
+  }
+}
