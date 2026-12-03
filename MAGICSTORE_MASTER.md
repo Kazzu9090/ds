@@ -43,12 +43,12 @@ fornitore. Di conseguenza:
 
 ## 2. Stato della mappatura
 
-**Endpoint catalogati:** 72
+**Endpoint catalogati:** 73
 
 | Stato | Endpoint |
 | --- | ---: |
 | VERIFICATO | 0 |
-| INDIVIDUATO | 72 |
+| INDIVIDUATO | 73 |
 | DOCUMENTATO | 0 |
 | NON DISPONIBILE | 0 |
 | DA VERIFICARE | 0 |
@@ -61,13 +61,14 @@ fornitore. Di conseguenza:
 | Vendite | 6 | 6 | 0 |
 | Ordini | 3 | 3 | 0 |
 | Fatturazione | 1 | 1 | 0 |
+| Spedizioni | 7 | 6 | 1 |
 | Organizzazione | 9 | 8 | 1 |
 | Canali web | 8 | 8 | 0 |
 | Prezzi | 2 | 2 | 0 |
 | Integrazioni | 11 | 11 | 0 |
 | Licenze | 6 | 6 | 0 |
 | Configurazione | 16 | 16 | 0 |
-| **Totale** | **72** | **70** | **2** |
+| **Totale** | **73** | **70** | **3** |
 
 ### Legenda stato
 
@@ -104,6 +105,7 @@ priorità assoluta prima di scrivere codice di produzione.
 | `sales.carriers` | GET | `/D/api/web/sale/carriers` | Vendite | INDIVIDUATO | Corrieri disponibili per le spedizioni. |
 | `sales.poste` | GET | `/D/api/web/sale/poste/` | Vendite | INDIVIDUATO | Integrazione Poste per la vendita. Contratto da verificare. |
 | `sales.transferVariantEntries` | GET | `/D/api/web/sale/transfervariantentrybysaleids` | Vendite | INDIVIDUATO | Righe variante collegate a un insieme di vendite. |
+| `sales.printDeliveryDocumentation` | POST | `/D/api/web/sale/printDeliveryDocumentation` | Spedizioni | INDIVIDUATO | Stampa della documentazione di consegna, genera il popup posteWaybillPopup.html. POST con body JSON (49 byte osservati), query ?locale=it, content-type application/json;charset=UTF-8 (AngularJS $http su XHR), risposta 200 con content-length 0 (nessun contenuto restituito). Osservata nell'HAR del 2026-12-03. Payload esatto da acquisire con l'HAR completo. |
 | `orders.list` | GET | `/D/api/web/storePreparation/order/` | Ordini | INDIVIDUATO | Elenco ordini in preparazione. Parametri da verificare. |
 | `orders.detail` | GET | `/D/api/web/storePreparation/order/{id}` | Ordini | INDIVIDUATO | Dettaglio ordine in preparazione. |
 | `orders.status` | GET | `/D/api/web/storePreparation/status` | Ordini | INDIVIDUATO | Stati di preparazione ordini. |

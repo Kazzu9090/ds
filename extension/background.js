@@ -24,9 +24,11 @@ async function aggiornaBadgeStato() {
 
 async function avvisaPagina(message) {
   try {
-    // Invia a tutti i content script (incluso bridge.js nella pagina MagicStore)
-    // Non richiede il permesso "tabs" nel manifest.
-    await chrome.runtime.sendMessage(message);
+    const tabs = await chrome.tabs.query({ url: "https://app.magicstore.cloud/*" });
+    for (const tab of tabs) {
+      if (typeof tab.id !== "number") continue;
+      try { await chrome.tabs.sendMessage(tab.id, message); } catch {}
+    }
   } catch {}
 }
 

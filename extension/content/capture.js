@@ -26,7 +26,7 @@
 
   const CONFIG = {
     apiFilter: /\/D\/api\//,
-    dedupeWindowMs: 500,
+    dedupeWindowMs: 0,
     maxDepth: 5,
     maxKeys: 60,
     maxSchemaBytes: 20000,
@@ -289,7 +289,10 @@
       // headers non leggibili: si prosegue comunque
     }
 
-    const body = init?.body ?? null;
+    let body = init?.body ?? null;
+    if (body == null && typeof input === "object" && input instanceof Request) {
+      try { body = await input.clone().text(); } catch { body = null; }
+    }
     const query = parseQuery(url);
     const started = performance.now();
 

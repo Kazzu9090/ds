@@ -864,6 +864,15 @@
         "API TEST.txt",
         "API TEST2.txt"
       ]
+    },
+    {
+      "id": "sales.printDeliveryDocumentation",
+      "method": "POST",
+      "path": "/D/api/web/sale/printDeliveryDocumentation",
+      "group": "Spedizioni",
+      "status": "INDIVIDUATO",
+      "notes": "Stampa della documentazione di consegna, genera il popup posteWaybillPopup.html. POST con body JSON (49 byte osservati), query ?locale=it, content-type application/json;charset=UTF-8 (AngularJS $http su XHR), risposta 200 con content-length 0 (nessun contenuto restituito). Osservata nell'HAR del 2026-12-03. Payload esatto da acquisire con l'HAR completo.",
+      "source": ["HAR"]
     }
   ]
 }
