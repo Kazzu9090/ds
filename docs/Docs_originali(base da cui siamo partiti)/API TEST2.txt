@@ -1,0 +1,286 @@
+MAGICSTORE – DOCUMENTAZIONE TECNICA COMPLETA
+
+Progetto: Sviluppo di una piattaforma operativa esterna integrata con MagicStore
+Versione: 1.2 – Consolidamento delle rilevazioni
+Data: 26 novembre 2026
+Ambiente analizzato: app.magicstore.cloud
+Lingua: Italiano
+
+1. OBIETTIVO DEL PROGETTO
+
+Realizzare una nuova interfaccia operativa, più veloce e intuitiva, che permetta di gestire le principali attività aziendali senza dipendere continuamente dalle schermate native di MagicStore.
+
+Le aree previste sono:
+
+Gestione prodotti e varianti.
+Gestione magazzini e giacenze.
+Movimentazioni di magazzino.
+Inventario.
+Trasferimenti tra punti vendita.
+Gestione ordini.
+Preparazione ordini e picking.
+Vendite e resi.
+Spedizioni e tracking.
+Gestione centralizzata dei negozi.
+
+Il progetto dovrà mantenere la coerenza dei dati con il gestionale originale e utilizzare esclusivamente integrazioni autorizzate.
+
+2. RISULTATI DELLE RILEVAZIONI
+Rilevazione	Risultato
+Prima mappatura	65 endpoint distinti
+Seconda sessione	86 richieste registrate
+Analisi cronologia risorse	150 richieste osservate
+Ultima sessione isolata	104 richieste
+Endpoint nell'ultima sessione	51
+Nuove famiglie funzionali individuate	Resi, picking, tracking, trasferimenti
+
+Attenzione: i numeri delle diverse sessioni non devono essere sommati. Esistono richieste ripetute e sovrapposizioni.
+
+La mappatura è una fotografia parziale del traffico osservato, non l'inventario completo delle API disponibili.
+
+3. CATALOGO API INDIVIDUATE
+3.1 Prodotti e varianti
+GET /D/api/v2/search
+GET /D/api/v2/search/WEB_PRODUCT_VARIANT
+GET /D/api/v2/product/product/creationMethods
+GET /D/api/v2/product/productIdentifier/levels
+GET /D/api/v2/product/filter/variants
+3.2 Magazzino
+GET /D/api/warehouse/logical
+GET /D/api/warehouse/quantity
+
+Funzioni da approfondire:
+
+Consultazione giacenze.
+Magazzini logici.
+Disponibilità prodotti.
+Storico movimentazioni.
+Carichi e scarichi.
+Rettifiche inventariali.
+
+Le ultime quattro funzioni non sono ancora state mappate a livello API.
+
+3.3 Vendite
+GET /D/api/v2/search/WEB_SALE
+GET /D/api/web/sale/{id}
+GET /D/api/web/sale/carriers
+GET /D/api/web/sale/transfervariantentrybysaleids
+GET /D/api/web/sale/{id}/tracking – percorso osservato per Poste.
+3.4 Ordini e preparazione
+GET /D/api/web/storePreparation/status
+GET /D/api/web/storePreparation/order/{id}
+GET /D/api/v2/search/PICKING_LIST
+3.5 Resi
+GET /D/api/v2/search/WEB_RETURN
+3.6 Fatturazione
+GET /D/api/electronicInvoicing/electronicInvoices
+3.7 Azienda, negozi e organizzazione
+GET /D/api/company/tenanthierarchy
+GET /D/api/company/tenanthierarchy/{id}
+GET /D/api/company/tenanthierarchy/{id}/businessUnit
+GET /D/api/auth/user/{id}
+GET /D/api/auth/permission/all
+GET /D/api/auth/permission/viewcontrollevel
+GET /D/api/auth/permission/viewidpermissionname
+GET /D/api/auth/permission/companyUnitTypesPermissionsList
+POST /D/api/auth/user/changeTenantHierarchy
+3.8 Canali e pubblicazione web
+GET /D/api/web/channel
+GET /D/api/web/channel/{id}
+GET /D/api/web/channel/search
+GET /D/api/web/channel/types
+GET /D/api/web/channel/byType
+GET /D/api/v2/web/publish
+GET /D/api/v2/web/publish/info
+GET /D/api/v2/web/publish/summary
+3.9 Listini e prezzi
+GET /D/api/price/promo
+GET /D/api/price/priceList/assigned
+3.10 Integrazioni e servizi
+GET /D/api/comm/integration/allActive/
+GET /D/api/employee/{id}
+GET /D/api/user/notification
+GET /D/api/dashboard/home
+GET /D/api/frontend/config
+GET /D/api/conf/wizard
+GET /D/api/contract/me
+GET /D/api/contract/pending
+GET /D/api/basecamp/get_project_id
+GET /D/api/zendesk/{id}
+GET /D/api/zendesk/searchArticles
+3.11 Licenze e configurazioni
+GET /D/api/license/currentLicense
+GET /D/api/license/licenseMenuItemsToHide
+GET /D/api/license/licenseSummary
+GET /D/api/license/maxLimitPercentage
+GET /D/api/license/operationalLimitsTransition
+GET /D/api/license/chatAvailable
+3.12 Tabelle di configurazione
+GET /D/api/enum/weekdays
+GET /D/api/enum/currencies
+GET /D/api/enum/operationType
+GET /D/api/enum/measurementUnit
+GET /D/api/enum/locales
+GET /D/api/enum/timezones
+GET /D/api/enum/country
+GET /D/api/enum/barcodeType
+GET /D/api/enum/dataTransferArea
+GET /D/api/enum/textMarker
+GET /D/api/enum/separatorCharacter
+GET /D/api/enum/characterEncoding
+GET /D/api/labels/formats
+GET /D/api/labels/templates
+GET /D/api/msj/versions/latest
+GET /D/api/msj/versions/lastUpdateDate
+
+Nota tecnica: i metodi HTTP sopra riportati sono indicativi per le richieste GET documentate. Per gli endpoint di ricerca POST e per le altre operazioni bisogna verificare il metodo effettivo. Gli endpoint sono normalizzati e gli identificativi variabili sono stati sostituiti con {id}.
+
+4. ANALISI DELLE PRESTAZIONI
+
+Dalle rilevazioni sono emersi alcuni trasferimenti relativamente consistenti.
+
+Endpoint	Trasferimento osservato
+Ricerca WEB_SALE	Fino a circa 1.746 KB
+Ricerca WEB_PRODUCT_VARIANT	Circa 873 KB
+Ricerca generica	Circa 313 KB
+Informazioni pubblicazione web	Circa 246 KB
+
+Questi valori sono indicativi e derivano da sessioni differenti.
+
+Possibili interventi nella nuova piattaforma:
+
+Paginazione delle ricerche.
+Cache locale dei dati di configurazione.
+Caricamento progressivo delle informazioni.
+Riduzione delle richieste duplicate.
+Ricerca ottimizzata.
+Aggiornamenti incrementali delle giacenze.
+Separazione delle operazioni pesanti dall'interfaccia utente.
+
+Non è ancora possibile attribuire con certezza i rallentamenti a un singolo endpoint.
+
+5. ARCHITETTURA DEL NUOVO SOFTWARE
+Livello 1 – Interfaccia utente
+
+Applicazione web dedicata con:
+
+Dashboard operativa.
+Ricerca globale.
+Schede prodotto.
+Gestione magazzino.
+Gestione ordini.
+Gestione vendite.
+Gestione resi.
+Gestione spedizioni.
+Livello 2 – Backend di integrazione
+
+Responsabile di:
+
+Autenticazione autorizzata.
+Gestione delle sessioni.
+Comunicazione con le API.
+Controllo dei permessi.
+Cache.
+Sincronizzazione.
+Registrazione delle operazioni.
+Gestione degli errori.
+Livello 3 – MagicStore
+
+Il gestionale originale rimane il sistema di riferimento per i dati e le operazioni che non sono ancora state sostituite o autorizzate.
+
+Non si dovranno modificare direttamente database o controlli di sicurezza del fornitore.
+
+6. FUNZIONALITÀ ANCORA DA MAPPARE
+
+Priorità alta:
+
+Carico merce.
+Scarico merce.
+Rettifica giacenze.
+Trasferimento tra magazzini.
+Inventario fisico.
+Storico movimentazioni.
+Lettura barcode.
+Gestione ricezione merce.
+
+Priorità media:
+
+Creazione e modifica prodotti.
+Gestione ordini completa.
+Gestione resi completa.
+Gestione spedizioni.
+Gestione listini.
+Gestione utenti e permessi.
+
+Per ciascuna funzione bisognerà rilevare metodo HTTP, percorso, parametri, struttura dei dati, risposta, permessi e comportamento in caso di errore.
+
+7. SICUREZZA
+
+Durante le rilevazioni è stato condiviso accidentalmente un header di autorizzazione contenente informazioni di sessione.
+
+Questo documento non conserva credenziali, token, cookie o firme di autenticazione.
+
+È consigliato invalidare la sessione esposta, effettuare nuovamente l'accesso e verificare con l'amministratore la revoca delle eventuali credenziali compromesse.
+
+Le successive analisi dovranno escludere:
+
+Header Authorization.
+Cookie.
+Token.
+Dati personali.
+Dati commerciali riservati non necessari.
+8. ROADMAP DEL PROGETTO
+
+FASE 1 – Mappatura tecnica
+
+Completamento catalogo API.
+Analisi magazzino.
+Analisi movimentazioni.
+Analisi prodotti.
+Analisi ordini.
+
+FASE 2 – Prototipo
+
+Dashboard.
+Ricerca prodotti.
+Consultazione giacenze.
+Scheda prodotto.
+Elenco ordini.
+
+FASE 3 – Integrazione
+
+Collegamento API autorizzate.
+Sincronizzazione.
+Gestione errori.
+Controllo permessi.
+
+FASE 4 – Ottimizzazione
+
+Cache.
+Paginazione.
+Interfaccia veloce.
+Riduzione delle operazioni ripetitive.
+
+FASE 5 – Produzione
+
+Test operativi.
+Verifica coerenza dati.
+Sicurezza.
+Distribuzione agli operatori.
+9. STATO ATTUALE
+
+La ricognizione ha individuato API riconducibili a prodotti, varianti, magazzini, vendite, ordini, resi, spedizioni, fatturazione, organizzazione aziendale e canali web.
+
+Non sono ancora stati verificati:
+
+Tutti i contratti API.
+Tutte le operazioni di scrittura.
+Le strutture complete delle richieste e risposte.
+La disponibilità di API ufficialmente supportate dal fornitore.
+La possibilità di sostituire ogni schermata nativa.
+
+Prossimo obiettivo operativo: completare la mappatura delle movimentazioni di magazzino.
+
+FINE DOCUMENTO – MAGICSTORE TECHNICAL MAPPING v1.2
+
+Documento di lavoro interno. Non costituisce documentazione ufficiale del fornitore MagicStore.

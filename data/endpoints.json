@@ -1,0 +1,667 @@
+{
+  "meta": {
+    "app": "MagicStore Cloud",
+    "baseUrl": "https://app.magicstore.cloud",
+    "apiBase": "/D/api/",
+    "environment": "D",
+    "version": "1.3",
+    "updated": "2026-11-27"
+  },
+  "statusLegend": {
+    "VERIFICATO": "Comportamento testato e compreso",
+    "INDIVIDUATO": "Rilevato nel traffico, non ancora analizzato",
+    "DOCUMENTATO": "Presente nella documentazione ufficiale del fornitore",
+    "NON DISPONIBILE": "Non accessibile con le autorizzazioni attuali",
+    "DA VERIFICARE": "Informazioni insufficienti"
+  },
+  "endpoints": [
+    {
+      "id": "search.generic",
+      "method": "POST",
+      "path": "/D/api/v2/search",
+      "group": "Ricerca",
+      "status": "INDIVIDUATO",
+      "notes": "Motore di ricerca generale. Query locale=it, Content-Type application/json;charset=UTF-8. Risposta 200 con header x-msj-count-exact. Payload e filtri da acquisire. Una rilevazione indica il metodo come GET: verificare.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "search.productVariants",
+      "method": "GET",
+      "path": "/D/api/v2/search/WEB_PRODUCT_VARIANT",
+      "group": "Ricerca",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerca varianti prodotto. Risposta osservata ~873-894 KB: verificare campi, paginazione e dimensione effettiva.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "search.sales",
+      "method": "GET",
+      "path": "/D/api/v2/search/WEB_SALE",
+      "group": "Ricerca",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerca vendite. Trasferimento osservato fino a ~1746 KB: candidato principale per paginazione.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "search.returns",
+      "method": "GET",
+      "path": "/D/api/v2/search/WEB_RETURN",
+      "group": "Ricerca",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerca resi.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "search.pickingList",
+      "method": "GET",
+      "path": "/D/api/v2/search/PICKING_LIST",
+      "group": "Ricerca",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerche relative alle liste di prelievo.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "products.creationMethods",
+      "method": "GET",
+      "path": "/D/api/v2/product/product/creationMethods",
+      "group": "Prodotti",
+      "status": "INDIVIDUATO",
+      "notes": "Modalità di creazione prodotto disponibili.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "products.identifierLevels",
+      "method": "GET",
+      "path": "/D/api/v2/product/productIdentifier/levels",
+      "group": "Prodotti",
+      "status": "INDIVIDUATO",
+      "notes": "Livelli degli identificativi prodotto.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "products.filterVariants",
+      "method": "GET",
+      "path": "/D/api/v2/product/filter/variants",
+      "group": "Prodotti",
+      "status": "INDIVIDUATO",
+      "notes": "Filtri disponibili sulle varianti.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "warehouse.quantity",
+      "method": "GET",
+      "path": "/D/api/warehouse/quantity",
+      "group": "Magazzino",
+      "status": "INDIVIDUATO",
+      "notes": "Giacenze/disponibilità. Da chiarire: per prodotto, variante, magazzino, impegnate, disponibili, filtri.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "warehouse.logical",
+      "method": "GET",
+      "path": "/D/api/warehouse/logical",
+      "group": "Magazzino",
+      "status": "INDIVIDUATO",
+      "notes": "Magazzini logici configurati: id, descrizione, relazione con punti vendita, permessi.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "sales.list",
+      "method": "GET",
+      "path": "/D/api/web/sale/",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Elenco vendite.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "sales.detail",
+      "method": "GET",
+      "path": "/D/api/web/sale/{id}",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Dettaglio vendita. {id} = identificativo variabile.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "sales.carriers",
+      "method": "GET",
+      "path": "/D/api/web/sale/carriers",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Corrieri disponibili per le spedizioni.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "sales.transferVariantEntries",
+      "method": "GET",
+      "path": "/D/api/web/sale/transfervariantentrybysaleids",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Righe variante collegate a un insieme di vendite.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "sales.tracking",
+      "method": "GET",
+      "path": "/D/api/web/sale/{id}/tracking",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Tracking spedizione. Percorso osservato per Poste.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "sales.poste",
+      "method": "GET",
+      "path": "/D/api/web/sale/poste/",
+      "group": "Vendite",
+      "status": "INDIVIDUATO",
+      "notes": "Integrazione Poste per la vendita. Contratto da verificare.",
+      "source": ["Progetto.txt"]
+    },
+    {
+      "id": "orders.status",
+      "method": "GET",
+      "path": "/D/api/web/storePreparation/status",
+      "group": "Ordini",
+      "status": "INDIVIDUATO",
+      "notes": "Stati di preparazione ordini.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "orders.detail",
+      "method": "GET",
+      "path": "/D/api/web/storePreparation/order/{id}",
+      "group": "Ordini",
+      "status": "INDIVIDUATO",
+      "notes": "Dettaglio ordine in preparazione.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "orders.list",
+      "method": "GET",
+      "path": "/D/api/web/storePreparation/order/",
+      "group": "Ordini",
+      "status": "INDIVIDUATO",
+      "notes": "Elenco ordini in preparazione. Parametri da verificare.",
+      "source": ["Progetto.txt"]
+    },
+    {
+      "id": "invoicing.electronicInvoices",
+      "method": "GET",
+      "path": "/D/api/electronicInvoicing/electronicInvoices",
+      "group": "Fatturazione",
+      "status": "INDIVIDUATO",
+      "notes": "Fatture elettroniche.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "company.tenantHierarchy",
+      "method": "GET",
+      "path": "/D/api/company/tenanthierarchy",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Gerarchia aziendale e unità.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "company.tenantHierarchyDetail",
+      "method": "GET",
+      "path": "/D/api/company/tenanthierarchy/{id}",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Dettaglio nodo della gerarchia.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "company.businessUnits",
+      "method": "GET",
+      "path": "/D/api/company/tenanthierarchy/{id}/businessUnit",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Unità aziendali del nodo.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "auth.user",
+      "method": "GET",
+      "path": "/D/api/auth/user/{id}",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Dati utente.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "auth.permissionsAll",
+      "method": "GET",
+      "path": "/D/api/auth/permission/all",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Elenco completo permessi. Utile per il controllo accessi del nuovo tool.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "auth.permissionViewControlLevel",
+      "method": "GET",
+      "path": "/D/api/auth/permission/viewcontrollevel",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Livelli di controllo di una vista.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "auth.permissionViewIdPermissionName",
+      "method": "GET",
+      "path": "/D/api/auth/permission/viewidpermissionname",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Mappatura vista/id permesso.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "auth.permissionCompanyUnitTypes",
+      "method": "GET",
+      "path": "/D/api/auth/permission/companyUnitTypesPermissionsList",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Permessi per tipologia di unità aziendale.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "auth.changeTenantHierarchy",
+      "method": "POST",
+      "path": "/D/api/auth/user/changeTenantHierarchy",
+      "group": "Organizzazione",
+      "status": "INDIVIDUATO",
+      "notes": "Cambio unità aziendale della sessione. Scrittura: payload da acquisire. Bloccato dal proxy in modalità read-only.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "channel.list",
+      "method": "GET",
+      "path": "/D/api/web/channel",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Elenco canali web.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "channel.detail",
+      "method": "GET",
+      "path": "/D/api/web/channel/{id}",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Dettaglio canale.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "channel.search",
+      "method": "GET",
+      "path": "/D/api/web/channel/search",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerca canali.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "channel.types",
+      "method": "GET",
+      "path": "/D/api/web/channel/types",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Tipologie di canale.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "channel.byType",
+      "method": "GET",
+      "path": "/D/api/web/channel/byType",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Canali filtrati per tipo.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "publish.list",
+      "method": "GET",
+      "path": "/D/api/v2/web/publish",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Pubblicazione prodotti sui canali web.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "publish.info",
+      "method": "GET",
+      "path": "/D/api/v2/web/publish/info",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Informazioni di pubblicazione. Risposta osservata ~246 KB.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "publish.summary",
+      "method": "GET",
+      "path": "/D/api/v2/web/publish/summary",
+      "group": "Canali web",
+      "status": "INDIVIDUATO",
+      "notes": "Riepilogo pubblicazioni.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "price.promos",
+      "method": "GET",
+      "path": "/D/api/price/promo",
+      "group": "Prezzi",
+      "status": "INDIVIDUATO",
+      "notes": "Promozioni.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "price.assignedLists",
+      "method": "GET",
+      "path": "/D/api/price/priceList/assigned",
+      "group": "Prezzi",
+      "status": "INDIVIDUATO",
+      "notes": "Listini assegnati.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "integrations.active",
+      "method": "GET",
+      "path": "/D/api/comm/integration/allActive/",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Integrazioni attive.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "employee.detail",
+      "method": "GET",
+      "path": "/D/api/employee/{id}",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Dati dipendente/operatore.",
+      "source": ["Progetto.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "notifications.list",
+      "method": "GET",
+      "path": "/D/api/user/notification",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Notifiche utente.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "dashboard.home",
+      "method": "GET",
+      "path": "/D/api/dashboard/home",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Dati della dashboard nativa: riferimento per la dashboard del nuovo tool.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "config.frontend",
+      "method": "GET",
+      "path": "/D/api/frontend/config",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Configurazione frontend. Candidato per cache locale.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "config.wizard",
+      "method": "GET",
+      "path": "/D/api/conf/wizard",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Configurazione wizard.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "contract.me",
+      "method": "GET",
+      "path": "/D/api/contract/me",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Contratto corrente.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "contract.pending",
+      "method": "GET",
+      "path": "/D/api/contract/pending",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Contratti in attesa.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "support.basecampProject",
+      "method": "GET",
+      "path": "/D/api/basecamp/get_project_id",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Identificativo progetto Basecamp.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "support.zendesk",
+      "method": "GET",
+      "path": "/D/api/zendesk/{id}",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Risorsa Zendesk.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "support.zendeskSearch",
+      "method": "GET",
+      "path": "/D/api/zendesk/searchArticles",
+      "group": "Integrazioni",
+      "status": "INDIVIDUATO",
+      "notes": "Ricerca articoli di assistenza.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "license.current",
+      "method": "GET",
+      "path": "/D/api/license/currentLicense",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Licenza corrente.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "license.hiddenMenuItems",
+      "method": "GET",
+      "path": "/D/api/license/licenseMenuItemsToHide",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Voci di menu da nascondere in base alla licenza.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "license.summary",
+      "method": "GET",
+      "path": "/D/api/license/licenseSummary",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Riepilogo licenza.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "license.maxLimitPercentage",
+      "method": "GET",
+      "path": "/D/api/license/maxLimitPercentage",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Percentuale di utilizzo dei limiti.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "license.operationalLimitsTransition",
+      "method": "GET",
+      "path": "/D/api/license/operationalLimitsTransition",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Transizione dei limiti operativi.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "license.chatAvailable",
+      "method": "GET",
+      "path": "/D/api/license/chatAvailable",
+      "group": "Licenze",
+      "status": "INDIVIDUATO",
+      "notes": "Disponibilità chat in licenza.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "enum.weekdays",
+      "method": "GET",
+      "path": "/D/api/enum/weekdays",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Enumerazione giorni.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.currencies",
+      "method": "GET",
+      "path": "/D/api/enum/currencies",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Enumerazione valute.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.operationType",
+      "method": "GET",
+      "path": "/D/api/enum/operationType",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Tipi di operazione (possibile chiave per le movimentazioni).",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.measurementUnit",
+      "method": "GET",
+      "path": "/D/api/enum/measurementUnit",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Unità di misura.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.locales",
+      "method": "GET",
+      "path": "/D/api/enum/locales",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Localizzazioni.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.timezones",
+      "method": "GET",
+      "path": "/D/api/enum/timezones",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Fusi orari.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.country",
+      "method": "GET",
+      "path": "/D/api/enum/country",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Paesi.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.barcodeType",
+      "method": "GET",
+      "path": "/D/api/enum/barcodeType",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Tipi di barcode.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.dataTransferArea",
+      "method": "GET",
+      "path": "/D/api/enum/dataTransferArea",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Aree di trasferimento dati.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.textMarker",
+      "method": "GET",
+      "path": "/D/api/enum/textMarker",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Marcatori di testo per import/export.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.separatorCharacter",
+      "method": "GET",
+      "path": "/D/api/enum/separatorCharacter",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Caratteri separatori.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "enum.characterEncoding",
+      "method": "GET",
+      "path": "/D/api/enum/characterEncoding",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Codifiche caratteri.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "labels.formats",
+      "method": "GET",
+      "path": "/D/api/labels/formats",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Formati etichette. Utile per il modulo spedizioni.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "labels.templates",
+      "method": "GET",
+      "path": "/D/api/labels/templates",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Template etichette.",
+      "source": ["API TEST2.txt"]
+    },
+    {
+      "id": "msj.latestVersion",
+      "method": "GET",
+      "path": "/D/api/msj/versions/latest",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Versione più recente del backend.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    },
+    {
+      "id": "msj.lastUpdateDate",
+      "method": "GET",
+      "path": "/D/api/msj/versions/lastUpdateDate",
+      "group": "Configurazione",
+      "status": "INDIVIDUATO",
+      "notes": "Data ultimo aggiornamento.",
+      "source": ["API TEST.txt", "API TEST2.txt"]
+    }
+  ]
+}

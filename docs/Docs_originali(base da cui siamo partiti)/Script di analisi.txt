@@ -1,0 +1,253 @@
+Hai ragione! Ti serve uno script JavaScript da incollare direttamente nella Console di Chrome DevTools, non un documento riassuntivo.
+
+Questo script avvia un monitoraggio delle chiamate API di MagicStore e raccoglie:
+
+Endpoint e metodi HTTP.
+
+Parametri URL.
+
+Tempi di risposta.
+
+Status code.
+
+Payload delle richieste.
+
+Risposte JSON, quando disponibili.
+
+Chiamate per caricamento immagini e documenti.
+
+Richieste relative a corrieri, spedizioni e lettere di vettura.
+
+Per sicurezza non esporta token, cookie o credenziali.
+
+Script DevTools – MagicStore Capture
+
+javascript
+
+(() => {
+  if (window.magicCapture?.active) {
+    console.warn("Monitoraggio già attivo.");
+    return;
+  }
+
+  const capture = {
+    active: true,
+    startedAt: new Date().toISOString(),
+    requests: [],
+    originalFetch: window.fetch,
+    originalXHR: XMLHttpRequest.prototype.open,
+    originalSend: XMLHttpRequest.prototype.send
+  };
+
+  const sensitive = /authorization|cookie|token|password|secret|signature|api[-_]?key/i;
+
+  function clean(value) {
+    if (value == null) return value;
+
+    if (typeof value === "string") {
+      return value.replace(
+        /(authorization|cookie|token|password|secret|api[-_]?key)(["']?\s*[:=]\s*["']?)[^"',\s}]+/gi,
+        "$1$2[REDACTED]"
+      );
+    }
+
+    if (typeof value !== "object") return value;
+
+    if (Array.isArray(value)) return value.map(clean);
+
+    const result = {};
+    for (const [key, val] of Object.entries(value)) {
+      result[key] = sensitive.test(key)
+        ? "[REDACTED]"
+        : clean(val);
+    }
+    return result;
+  }
+
+  function record(entry) {
+    capture.requests.push({
+      timestamp: new Date().toISOString(),
+      ...entry
+    });
+    console.log("[MAGIC CAPTURE]", entry.method, entry.url,
+      entry.status ?? "", entry.duration ?? "");
+  }
+
+  function parseBody(body) {
+    if (typeof body !== "string") {
+      if (body instanceof FormData) {
+        return [...body.entries()].map(([key, value]) => ({
+          key,
+          value: value instanceof File
+            ? { filename: value.name, type: value.type, size: value.size }
+            : clean(value)
+        }));
+      }
+      return body instanceof Blob
+        ? { type: body.type, size: body.size }
+        : null;
+    }
+
+    try {
+      return clean(JSON.parse(body));
+    } catch {
+      return clean(body.slice(0, 10000));
+    }
+  }
+
+  // FETCH
+  window.fetch = async function (...args) {
+    const input = args[0];
+    const options = args[1] || {};
+    const url = typeof input === "string"
+      ? input
+      : input?.url || "";
+
+    if (!url.includes("/D/api/")) {
+      return capture.originalFetch.apply(this, args);
+    }
+
+    const start = performance.now();
+    let response;
+
+    try {
+      response = await capture.originalFetch.apply(this, args);
+
+      const clone = response.clone();
+      let responseBody = null;
+
+      try {
+        const type = clone.headers.get("content-type") || "";
+        if (type.includes("json")) {
+          responseBody = clean(await clone.json());
+        } else if (type.includes("text")) {
+          responseBody = (await clone.text()).slice(0, 10000);
+        }
+      } catch {}
+
+      record({
+        transport: "fetch",
+        method: options.method || input?.method || "GET",
+        url: url.split("?")[0],
+        query: url.includes("?") ? url.split("?")[1] : "",
+        status: response.status,
+        duration: Math.round(performance.now() - start),
+        request: parseBody(options.body),
+        response: responseBody
+      });
+
+      return response;
+    } catch (error) {
+      record({
+        transport: "fetch",
+        method: options.method || "GET",
+        url: url.split("?")[0],
+        duration: Math.round(performance.now() - start),
+        error: String(error)
+      });
+      throw error;
+    }
+  };
+
+  // XMLHttpRequest
+  XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+    this.__magic = {
+      method,
+      url: String(url),
+      start: 0,
+      body: null
+    };
+    return capture.originalXHR.call(this, method, url, ...rest);
+  };
+
+  XMLHttpRequest.prototype.send = function (body) {
+    const info = this.__magic;
+
+    if (!info?.url.includes("/D/api/")) {
+      return capture.originalSend.call(this, body);
+    }
+
+    info.start = performance.now();
+    info.body = parseBody(body);
+
+    this.addEventListener("loadend", () => {
+      let responseBody = null;
+
+      try {
+        if (this.responseType === "json") {
+          responseBody = clean(this.response);
+        } else if (!this.responseType || this.responseType === "text") {
+          responseBody = parseBody(this.responseText);
+        }
+      } catch {}
+
+      record({
+        transport: "XHR",
+        method: info.method,
+        url: info.url.split("?")[0],
+        query: info.url.includes("?") ? info.url.split("?")[1] : "",
+        status: this.status,
+        duration: Math.round(performance.now() - info.start),
+        request: info.body,
+        response: responseBody
+      });
+    }, { once: true });
+
+    return capture.originalSend.call(this, body);
+  };
+
+  window.magicCapture = capture;
+
+  window.stopMagicCapture = function () {
+    capture.active = false;
+    window.fetch = capture.originalFetch;
+    XMLHttpRequest.prototype.open = capture.originalXHR;
+    XMLHttpRequest.prototype.send = capture.originalSend;
+
+    const report = {
+      startedAt: capture.startedAt,
+      finishedAt: new Date().toISOString(),
+      totalRequests: capture.requests.length,
+      requests: capture.requests
+    };
+
+    console.table(capture.requests.map(r => ({
+      method: r.method,
+      endpoint: r.url,
+      status: r.status,
+      duration: r.duration
+    })));
+
+    const blob = new Blob(
+      [JSON.stringify(report, null, 2)],
+      { type: "application/json" }
+    );
+
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "magicstore-api-capture.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+
+    console.log("Monitoraggio terminato. Richieste:", report.totalRequests);
+    return report;
+  };
+
+  console.log("MAGICSTORE CAPTURE ATTIVO");
+  console.log("Naviga nelle sezioni da analizzare.");
+  console.log("Per terminare: stopMagicCapture()");
+})();
+Come utilizzarlo
+Apri MagicStore e premi F12.
+
+Apri Console.
+
+Incolla lo script.
+
+Naviga tra prodotti, magazzino, fotografie, ordini e spedizioni.
+
+Quando hai finito, esegui:
+
+
+javascript
+stopMagicCapture()

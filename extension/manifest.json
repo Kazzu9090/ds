@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "MagicStore Observer",
+  "version": "0.3.0",
+  "description": "Osservazione passiva delle operazioni MagicStore e aggancio automatico della sessione al proxy locale. Nessun dato salvato su disco.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8787/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MagicStore Observer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.magicstore.cloud/*"],
+      "js": ["content/bridge.js"],
+      "world": "ISOLATED",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://app.magicstore.cloud/*"],
+      "js": ["content/capture.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ]
+}

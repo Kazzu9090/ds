@@ -1,0 +1,571 @@
+Ti preparo un documento tecnico completo, pronto da copiare e salvare. Lo imposteremo come documento master del progetto, così potremo aggiornarlo durante tutta l'analisi senza perdere nessuna scoperta.
+
+Scrittura
+
+# MAGICSTORE ACCELERATOR
+
+## Documento Master – Analisi tecnica, mappatura API e progettazione
+
+**Versione:** 1.0\
+**Data:** 26 novembre 2026\
+**Stato:** Analisi tecnica in corso\
+**Applicazione analizzata:** [https://app.magicstore.cloud/](<https://app.magicstore.cloud/>)\
+**Obiettivo:** sviluppare un software complementare a MagicStore per velocizzare e semplificare tutte le operazioni gestionali.
+
+---
+
+# 1\. OBIETTIVO DEL PROGETTO
+
+L'obiettivo è realizzare un'applicazione indipendente denominata provvisoriamente **MagicStore Accelerator**.
+
+Il software dovrà consentire agli operatori di lavorare attraverso un'interfaccia più rapida, moderna e intuitiva rispetto a quella originale di MagicStore.
+
+Il progetto nasce da alcune problematiche riscontrate nell'utilizzo quotidiano del gestionale:
+
+- Lentezza nell'esecuzione delle operazioni.
+- Navigazione complessa tra le schermate.
+- Eccessivi passaggi manuali.
+- Difficoltà nella gestione simultanea di più prodotti.
+- Operazioni di magazzino poco efficienti.
+- Ricerca e modifica dei prodotti da semplificare.
+- Necessità di automatizzare attività ripetitive.
+
+Il nuovo software dovrà consentire di utilizzare MagicStore come sistema gestionale principale, offrendo un'interfaccia operativa alternativa.
+
+La comunicazione dovrà avvenire attraverso API ufficiali, integrazioni autorizzate o altri meccanismi espressamente consentiti dal fornitore.
+
+# 2\. INFORMAZIONI SULL'APPLICAZIONE
+
+**Indirizzo:** [https://app.magicstore.cloud/](<https://app.magicstore.cloud/>)
+
+**Applicazione:** MagicStore Cloud.
+
+**Pagina analizzata:** `https://app.magicstore.cloud/D/app/`
+
+**Titolo della pagina:** `MagicStore - Invio Prodotti`
+
+**Ambiente individuato:** `D`
+
+**Architettura osservata:**
+
+- Applicazione web.
+- Comunicazione HTTP/HTTPS.
+- API REST-like.
+- Risposte in formato JSON.
+- Autenticazione tramite Bearer.
+- Interfaccia con risorse HTML e JavaScript.
+- Endpoint organizzati principalmente sotto `/D/api/`.
+
+Non sono ancora state determinate con certezza tutte le tecnologie utilizzate nel frontend e nel backend.
+
+# 3\. PRIMA RICOGNIZIONE TECNICA
+
+Durante la prima analisi tramite Chrome DevTools sono stati rilevati:
+
+| Elemento | Quantità |
+| --- | --- |
+| Risorse caricate | 180 |
+| Collegamenti rilevati | 4.275 |
+| Pulsanti rilevati | 9 |
+| Richieste Fetch/XHR successivamente individuate | 108 |
+
+Questi numeri rappresentano una fotografia della pagina durante la sessione analizzata e non la totalità dell'applicazione.
+
+Sono state individuate numerose risorse HTML, tra cui:
+
+- `/D/app/views/pageContent.html`
+- `/D/app/views/emma/index.html`
+- `/D/app/views/emma/product/webProductsMain.html`
+- `/D/app/views/emma/product/webProducts.html`
+- `/D/app/views/basicModule/product/directive/productDetails.html`
+- `/D/app/views/basicModule/product/directive/productDescription.html`
+- `/D/app/views/common/search/searchForm.html`
+- `/D/app/views/common/search/searchPagination.html`
+
+Queste risorse suggeriscono una struttura modulare dell'interfaccia.
+
+# 4\. MAPPATURA API INDIVIDUATE
+
+Gli endpoint seguenti sono stati osservati nel traffico di rete dell'applicazione.
+
+## 4.1 Ricerca prodotti
+
+**Endpoint:** `/D/api/v2/search`
+
+**Metodo:** POST
+
+**Parametro:** `locale=it`
+
+**Content-Type:** `application/json;charset=UTF-8`
+
+**Risposta osservata:** HTTP 200 OK.
+
+**Header interessante:** `x-msj-count-exact: true`
+
+Funzione presumibile: motore di ricerca generale di MagicStore.
+
+Da approfondire:
+
+- Struttura del payload.
+- Filtri disponibili.
+- Paginazione.
+- Ordinamento.
+- Numero totale dei risultati.
+- Campi restituiti.
+- Ricerca per codice prodotto.
+- Ricerca per barcode.
+- Ricerca per descrizione.
+- Ricerca per variante.
+- Tempi di risposta.
+
+**Stato:** endpoint individuato, struttura da analizzare.
+
+## 4.2 Ricerca varianti prodotto
+
+**Endpoint:** `/D/api/v2/search/WEB_PRODUCT_VARIANT`
+
+**Metodo:** GET
+
+**Parametro:** `locale=it`
+
+**Risposta osservata:** HTTP 200 OK.
+
+**Formato:** JSON.
+
+Funzione presumibile: ricerca di varianti prodotto.
+
+Da verificare:
+
+- Codici SKU.
+- Codici a barre.
+- Taglie.
+- Colori.
+- Attributi.
+- Associazione al prodotto principale.
+- Disponibilità.
+- Prezzi.
+- Paginazione.
+
+Durante la prima ricognizione questa richiesta ha registrato un trasferimento di circa 894 KB.
+
+Il dato deve essere verificato attraverso Response e dimensione effettiva del contenuto.
+
+**Stato:** endpoint individuato, risposta da analizzare.
+
+## 4.3 Disponibilità di magazzino
+
+**Endpoint:** `/D/api/warehouse/quantity`
+
+**Metodo:** da verificare.
+
+Funzione presumibile: recupero delle quantità disponibili.
+
+Da approfondire:
+
+- Quantità per prodotto.
+- Quantità per variante.
+- Quantità per magazzino.
+- Quantità impegnate.
+- Quantità disponibili.
+- Eventuali filtri.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.4 Magazzini logici
+
+**Endpoint:** `/D/api/warehouse/logical`
+
+**Metodo:** da verificare.
+
+Funzione presumibile: recupero dei magazzini logici configurati.
+
+Da verificare:
+
+- Identificativi.
+- Descrizioni.
+- Relazioni con punti vendita.
+- Permessi.
+- Tipologie di magazzino.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.5 Pubblicazione prodotti
+
+**Endpoint:** `/D/api/v2/web/publish`
+
+**Metodo:** da verificare.
+
+Funzione presumibile: gestione della pubblicazione dei prodotti sui canali web.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.6 Informazioni pubblicazione
+
+**Endpoint:** `/D/api/v2/web/publish/info`
+
+Funzione presumibile: recupero delle informazioni relative alla pubblicazione dei prodotti.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.7 Riepilogo pubblicazioni
+
+**Endpoint:** `/D/api/v2/web/publish/summary`
+
+Funzione presumibile: riepilogo delle pubblicazioni sui canali web.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.8 Canali web
+
+Endpoint individuati:
+
+- `/D/api/web/channel/types`
+- `/D/api/web/channel/byType`
+- `/D/api/web/channel/search`
+- `/D/api/web/channel/9`
+- `/D/api/web/channel/10`
+
+Funzione presumibile: gestione e configurazione dei canali web.
+
+**Stato:** individuati nel traffico di rete.
+
+## 4.9 Struttura aziendale
+
+Endpoint individuati:
+
+- `/D/api/company/tenanthierarchy`
+- `/D/api/company/tenanthierarchy/20`
+
+Funzione presumibile: recupero della gerarchia aziendale e delle relative unità.
+
+**Stato:** individuati nel traffico di rete.
+
+## 4.10 Listini prezzi
+
+**Endpoint:** `/D/api/price/priceList/assigned`
+
+Funzione presumibile: recupero dei listini assegnati.
+
+**Stato:** individuato nel traffico di rete.
+
+## 4.11 Creazione prodotti
+
+**Endpoint:** `/D/api/v2/product/product/creationMethods`
+
+Funzione presumibile: recupero delle modalità di creazione dei prodotti.
+
+**Stato:** individuato nel traffico di rete.
+
+# 5\. ALTRI ENDPOINT INDIVIDUATI
+
+Durante il caricamento dell'applicazione sono stati rilevati anche:
+
+### Licenze e configurazione
+
+- `/D/api/license/currentLicense`
+- `/D/api/license/licenseMenuItemsToHide`
+- `/D/api/license/licenseSummary`
+- `/D/api/license/maxLimitPercentage`
+- `/D/api/license/operationalLimitsTransition`
+- `/D/api/conf/wizard`
+- `/D/api/frontend/config`
+
+### Autenticazione e autorizzazioni
+
+- `/D/api/auth/user/9`
+- `/D/api/auth/permission/viewcontrollevel`
+- `/D/api/auth/permission/viewidpermissionname`
+- `/D/api/auth/permission/all`
+- `/D/api/auth/permission/companyUnitTypesPermissionsList`
+
+### Enumerazioni e configurazioni
+
+- `/D/api/enum/weekdays`
+- `/D/api/enum/currencies`
+- `/D/api/enum/operationType`
+- `/D/api/enum/measurementUnit`
+- `/D/api/enum/locales`
+- `/D/api/enum/timezones`
+- `/D/api/enum/country`
+- `/D/api/enum/barcodeType`
+- `/D/api/enum/dataTransferArea`
+- `/D/api/enum/textMarker`
+- `/D/api/enum/separatorCharacter`
+- `/D/api/enum/characterEncoding`
+
+### Altri servizi
+
+- `/D/api/dashboard/home`
+- `/D/api/employee/76`
+- `/D/api/contract/me`
+- `/D/api/contract/pending`
+- `/D/api/user/notification`
+- `/D/api/warehouse/logical`
+- `/D/api/warehouse/quantity`
+- `/D/api/msj/versions/latest`
+- `/D/api/msj/versions/lastUpdateDate`
+
+Questi endpoint sono stati osservati, ma non tutti sono stati analizzati individualmente.
+
+Gli identificativi numerici presenti negli URL sono esempi rilevati durante una singola sessione e non devono essere considerati identificativi universali.
+
+# 6\. AUTENTICAZIONE E SICUREZZA
+
+Le richieste osservate utilizzano un header:
+
+`Authorization: Bearer ...`
+
+Sono stati inoltre osservati:
+
+- Cookie di sessione o servizi accessori.
+- Header `msj-env`.
+- Header `msj-tenant-id`.
+- Header `x-request-id`.
+- Comunicazione HTTPS.
+- Controlli di autorizzazione lato applicazione.
+
+Non salvare nel documento:
+
+- Token Bearer.
+- Cookie.
+- Password.
+- Chiavi private.
+- Credenziali personali.
+- Dati di sessione.
+
+Le sessioni devono essere gestite attraverso modalità di autenticazione autorizzate.
+
+Non si dovranno aggirare permessi, limiti di licenza o controlli di accesso.
+
+# 7\. PROGETTO MAGICSTORE ACCELERATOR
+
+Il software dovrà essere sviluppato come applicazione indipendente.
+
+## Modulo 1 – Dashboard
+
+Funzioni desiderate:
+
+- Riepilogo attività.
+- Stato magazzino.
+- Ordini da gestire.
+- Prodotti da aggiornare.
+- Operazioni recenti.
+- Avvisi e anomalie.
+
+## Modulo 2 – Ricerca prodotti
+
+Funzioni desiderate:
+
+- Ricerca istantanea.
+- Ricerca per codice.
+- Ricerca per barcode.
+- Ricerca per descrizione.
+- Ricerca per marca.
+- Filtri per taglia.
+- Filtri per colore.
+- Visualizzazione varianti.
+- Visualizzazione disponibilità.
+
+## Modulo 3 – Gestione prodotti
+
+Funzioni desiderate:
+
+- Consultazione scheda prodotto.
+- Modifica informazioni.
+- Modifica varianti.
+- Aggiornamento prezzi.
+- Aggiornamento barcode.
+- Modifiche massive.
+- Importazione ed esportazione.
+
+## Modulo 4 – Magazzino
+
+Funzioni desiderate:
+
+- Consultazione giacenze.
+- Carichi.
+- Scarichi.
+- Rettifiche.
+- Trasferimenti.
+- Inventario.
+- Movimentazioni massive.
+- Consultazione per singolo punto vendita.
+
+## Modulo 5 – Ordini
+
+Funzioni desiderate:
+
+- Consultazione ordini.
+- Ricerca avanzata.
+- Stato lavorazione.
+- Preparazione ordini.
+- Gestione spedizioni.
+- Gestione resi.
+
+## Modulo 6 – Automazioni
+
+Funzioni desiderate:
+
+- Operazioni ripetitive automatizzate.
+- Aggiornamenti multipli.
+- Importazioni massive.
+- Controlli di coerenza.
+- Report automatici.
+
+# 8\. ARCHITETTURA TECNICA PROPOSTA
+
+Architettura preliminare:
+
+**Frontend**
+
+- Interfaccia web moderna.
+- Ricerca veloce.
+- Tabelle ottimizzate.
+- Filtri dinamici.
+- Operazioni massive.
+- Supporto barcode.
+
+**Backend**
+
+- Servizio di integrazione MagicStore.
+- Gestione autenticazione autorizzata.
+- Connettori API.
+- Validazione dei dati.
+- Gestione errori.
+- Registrazione delle operazioni.
+
+**Database**
+
+- Eventuale archivio locale di supporto.
+- Cache dei dati consultabili.
+- Indicizzazione prodotti.
+- Storico sincronizzazioni.
+- Log delle operazioni.
+
+**Sincronizzazione**
+
+- Lettura dati.
+- Aggiornamenti autorizzati.
+- Controlli di coerenza.
+- Gestione conflitti.
+- Tracciamento delle modifiche.
+
+La scelta definitiva delle tecnologie sarà effettuata dopo aver verificato le API e i vincoli di integrazione.
+
+# 9\. ANALISI DELLE PRESTAZIONI
+
+Dai primi dati raccolti:
+
+- Molte richieste vengono eseguite durante il caricamento della pagina.
+- Alcune richieste sono ripetute.
+- Sono presenti risposte di dimensioni considerevoli.
+- La ricerca prodotti utilizza un endpoint POST dedicato.
+- La ricerca delle varianti utilizza un endpoint GET specifico.
+
+Non sono ancora disponibili prove sufficienti per stabilire quali siano i principali colli di bottiglia.
+
+Saranno necessari test ripetuti su:
+
+- Tempi di caricamento.
+- Tempi di ricerca.
+- Dimensioni delle risposte.
+- Numero di richieste.
+- Tempi di aggiornamento.
+- Operazioni massive.
+
+# 10\. ATTIVITÀ ANCORA DA COMPLETARE
+
+## Ricerca prodotti
+
+- [ ]Acquisire Payload di `/D/api/v2/search`.
+- [ ]Acquisire Response di `/D/api/v2/search`.
+- [ ]Acquisire Response di `WEB_PRODUCT_VARIANT`.
+- [ ]Comprendere i parametri di ricerca.
+- [ ]Identificare la paginazione.
+- [ ]Identificare i filtri disponibili.
+
+## Magazzino
+
+- [ ]Analizzare `/D/api/warehouse/quantity`.
+- [ ]Analizzare `/D/api/warehouse/logical`.
+- [ ]Identificare le API di carico.
+- [ ]Identificare le API di scarico.
+- [ ]Identificare le API di trasferimento.
+- [ ]Verificare le rettifiche.
+- [ ]Verificare l'inventario.
+
+## Prezzi
+
+- [ ]Analizzare i listini.
+- [ ]Individuare le funzioni di modifica.
+- [ ]Verificare gli aggiornamenti multipli.
+
+## Ordini
+
+- [ ]Mappare gli endpoint.
+- [ ]Analizzare i dettagli degli ordini.
+- [ ]Verificare le operazioni disponibili.
+
+## Integrazione
+
+- [ ]Verificare la documentazione API ufficiale.
+- [ ]Richiedere a MagicStore le autorizzazioni necessarie.
+- [ ]Distinguere API pubbliche e API interne.
+- [ ]Verificare limiti e condizioni di utilizzo.
+- [ ]Definire il sistema di autenticazione.
+
+# 11\. REGOLE DI DOCUMENTAZIONE
+
+Ogni nuovo endpoint individuato dovrà essere documentato con:
+
+1. Nome endpoint.
+2. Metodo HTTP.
+3. Parametri URL.
+4. Header necessari, senza credenziali.
+5. Struttura del Payload.
+6. Struttura della Response.
+7. Funzione identificata.
+8. Permessi richiesti.
+9. Tempi di risposta.
+10. Stato di verifica.
+
+Gli endpoint dovranno essere classificati come:
+
+- **VERIFICATO:** comportamento testato e compreso.
+- **INDIVIDUATO:** rilevato nel traffico, ma non ancora analizzato.
+- **DOCUMENTATO:** presente nella documentazione ufficiale.
+- **NON DISPONIBILE:** non accessibile con le autorizzazioni attuali.
+- **DA VERIFICARE:** informazioni insufficienti.
+
+Non si dovranno mai presentare come certe funzionalità soltanto ipotizzate.
+
+# 12\. RISULTATO FINALE ATTESO
+
+Al termine dell'analisi dovranno essere disponibili:
+
+- Mappa completa delle API accessibili e autorizzate.
+- Documentazione tecnica degli endpoint.
+- Modello dei dati prodotto.
+- Modello delle varianti.
+- Modello dei magazzini.
+- Modello delle movimentazioni.
+- Modello degli ordini.
+- Architettura del nuovo software.
+- Specifiche dei moduli.
+- Piano di sviluppo.
+- Prototipo funzionante.
+- Manuale tecnico e operativo.
+
+**OBIETTIVO CONCLUSIVO**
+
+Realizzare un sistema operativo alternativo che permetta all'azienda di gestire il proprio lavoro quotidiano in modo più veloce, efficiente e intuitivo, mantenendo la compatibilità con MagicStore e rispettando le autorizzazioni e le regole di integrazione del fornitore.
+
+---
+
+**FINE DOCUMENTO MASTER – VERSIONE 1.0**
+
+Documento aperto agli aggiornamenti durante tutta la fase di analisi e sviluppo.
+
+Come utilizzarlo: salvalo come `MAGICSTORE_ACCELERATOR_DOCUMENTO_MASTER.docx` oppure esportalo in PDF. Questo sarà il nostro riferimento principale: ogni nuova API, scoperta e funzionalità verificata andrà ad aggiornare questo documento.
+
+Una raccomandazione: conserva anche i JSON delle richieste e delle risposte, opportunamente anonimizzati. Saranno preziosi per la successiva realizzazione del software.

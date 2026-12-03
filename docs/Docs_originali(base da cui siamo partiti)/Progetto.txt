@@ -1,0 +1,225 @@
+PROGETTO: MAGICSTORE – ANALISI API E SVILUPPO GESTIONALE ALTERNATIVO
+1. OBIETTIVO DEL PROGETTO
+
+Stiamo analizzando il gestionale MagicStore:
+
+https://app.magicstore.cloud/
+
+L'obiettivo è sviluppare un'interfaccia gestionale alternativa, più veloce, intuitiva e completa, integrata con le API ufficialmente autorizzate di MagicStore.
+
+Il nuovo software dovrà permettere di gestire le operazioni quotidiane senza dover utilizzare continuamente l'interfaccia originale.
+
+Non vogliamo compromettere il funzionamento del gestionale originale né aggirare autorizzazioni o limitazioni contrattuali.
+
+2. AMBIENTE TECNICO
+Applicazione: MagicStore Cloud
+URL: https://app.magicstore.cloud/
+Percorso applicazione: /D/app/
+Ambiente: D
+Linguaggio interfaccia: italiano
+Accesso: account utente autorizzato
+API base: https://app.magicstore.cloud/D/api/
+3. API GIÀ INDIVIDUATE
+
+Abbiamo effettuato un primo monitoraggio tramite Chrome DevTools.
+
+Risultati raccolti:
+
+65 endpoint unici nella prima mappatura.
+51 endpoint unici in una successiva sessione.
+150 richieste HTTP registrate in un monitoraggio.
+Individuate API per prodotti, magazzino, vendite, ordini, spedizioni, utenti, permessi e configurazioni.
+Endpoint principali
+
+RICERCA:
+
+GET /D/api/v2/search/WEB_PRODUCT_VARIANT
+POST /D/api/v2/search
+GET /D/api/v2/search/WEB_SALE
+GET /D/api/v2/search/WEB_RETURN
+GET /D/api/v2/search/PICKING_LIST
+
+PRODOTTI:
+
+/D/api/v2/product/filter/variants
+/D/api/v2/product/productIdentifier/levels
+/D/api/v2/product/product/creationMethods
+
+MAGAZZINO:
+
+/D/api/warehouse/quantity
+/D/api/warehouse/logical
+
+ORDINI E VENDITE:
+
+/D/api/web/sale/
+/D/api/web/sale/transfervariantentrybysaleids
+/D/api/web/storePreparation/order/
+/D/api/web/sale/carriers
+/D/api/electronicInvoicing/electronicInvoices
+
+SPEDIZIONI:
+
+/D/api/web/sale/poste/
+/D/api/web/sale/{id}/tracking
+
+E-COMMERCE:
+
+/D/api/v2/web/publish
+/D/api/v2/web/publish/info
+/D/api/v2/web/publish/summary
+/D/api/web/channel
+/D/api/web/channel/search
+
+AZIENDA E UTENTI:
+
+/D/api/company/tenanthierarchy
+/D/api/auth/user/
+/D/api/employee/
+/D/api/auth/permission/all
+4. FUNZIONALITÀ DA ANALIZZARE
+
+Il progetto deve arrivare a coprire tutto il gestionale.
+
+A. Magazzino
+Giacenze.
+Movimentazioni.
+Carichi e scarichi.
+Trasferimenti tra punti vendita.
+Inventario.
+Disponibilità per taglia e colore.
+B. Prodotti
+Anagrafiche.
+Varianti.
+SKU.
+EAN.
+Taglie e colori.
+Modifica massiva.
+Importazione ed esportazione.
+C. Fotografie articoli
+
+DA ANALIZZARE SUCCESSIVAMENTE:
+
+Caricamento immagini.
+Sostituzione immagini.
+Eliminazione immagini.
+Associazione immagini agli articoli.
+Caricamento multiplo.
+Formati e dimensioni supportati.
+Eventuale storage esterno.
+D. Ordini
+Elenco ordini.
+Dettaglio ordine.
+Preparazione.
+Evasione.
+Resi.
+Stato ordine.
+Picking list.
+E. Spedizioni
+
+DA ANALIZZARE SUCCESSIVAMENTE:
+
+Generazione lettere di vettura.
+Generazione etichette.
+Scelta corriere.
+Tracking.
+Stampa documenti.
+Gestione spedizioni multiple.
+F. E-commerce
+Pubblicazione prodotti.
+Sincronizzazione canali.
+Aggiornamento prezzi.
+Aggiornamento disponibilità.
+Gestione errori di pubblicazione.
+G. Prestazioni
+Individuazione API lente.
+Chiamate duplicate.
+Richieste ridondanti.
+Payload eccessivamente grandi.
+Ottimizzazione caricamento dati.
+Cache dove consentita.
+Elaborazioni in parallelo dove sicure.
+5. ARCHITETTURA DEL SOFTWARE DA REALIZZARE
+
+Vogliamo creare un gestionale modulare.
+
+Interfaccia principale:
+
+Dashboard.
+Ricerca universale.
+Prodotti.
+Magazzino.
+Ordini.
+Spedizioni.
+Fotografie.
+E-commerce.
+Report.
+Impostazioni.
+
+Ogni modulo deve poter essere sviluppato e aggiornato indipendentemente.
+
+L'integrazione deve utilizzare API autorizzate, rispettare i permessi dell'account e prevedere controlli sulle operazioni che modificano dati.
+
+Non salvare token, cookie o credenziali nel codice o nella documentazione.
+
+6. METODO DI LAVORO
+
+Per ogni funzionalità:
+
+Aprire la schermata MagicStore.
+Avviare il monitoraggio delle richieste tramite DevTools.
+Eseguire una singola operazione alla volta.
+Registrare URL, metodo HTTP, status code e durata.
+Analizzare i parametri e i payload, oscurando dati personali e credenziali.
+Analizzare le risposte JSON.
+Identificare eventuali dipendenze tra endpoint.
+Documentare i risultati.
+Verificare quali operazioni sono ufficialmente autorizzate.
+Aggiungere la funzionalità alla documentazione tecnica.
+
+Non eseguire operazioni distruttive o modifiche reali durante la fase di analisi.
+
+7. DOCUMENTAZIONE
+
+Mantenere un documento tecnico aggiornato contenente:
+
+Elenco completo endpoint.
+Metodo HTTP.
+Parametri.
+Payload.
+Risposte JSON.
+Funzione associata.
+Dipendenze.
+Tempi di risposta.
+Autorizzazioni richieste.
+Stato dell'analisi.
+Possibilità di integrazione.
+
+Generare periodicamente un PDF aggiornato con tutti i risultati.
+
+8. PROSSIMO PASSAGGIO
+
+Riprendere dal monitoraggio del MAGAZZINO.
+
+Successivamente analizzare:
+
+Movimentazioni.
+Prodotti e varianti.
+Caricamento fotografie.
+Ordini e preparazione.
+Spedizioni e lettere di vettura.
+E-commerce.
+Ottimizzazione prestazioni.
+9. ISTRUZIONE PER LA NUOVA CONVERSAZIONE
+
+Prima di procedere, leggi attentamente questo documento e considera tutto quanto sopra come stato iniziale del progetto.
+
+Non ricominciare da zero.
+
+Non inventare endpoint, payload o funzionalità non verificate.
+
+Aiutami a proseguire con script di monitoraggio Chrome DevTools, analisi tecnica, documentazione API e progettazione del nuovo gestionale.
+
+Ogni nuova scoperta deve essere aggiunta alla mappatura generale e al PDF finale.
+
+OBIETTIVO FINALE: realizzare un gestionale alternativo completo, modulare e molto più rapido nell'utilizzo quotidiano.
